@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light;
+  --bg: #eef2f5;
+  --panel: #ffffff;
+  --line: #d7dee6;
+  --text: #1f2933;
+  --muted: #66788a;
+  --accent: #0f6cbd;
+  --accent-soft: #e8f2fb;
+  --danger: #b42318;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-buttons,
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: #b7c3d0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#import-btn,
+#empty-import-btn,
+.search-form button[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+input[type="search"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+input[type="search"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 108, 189, 0.15);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 250px 220px 1fr;
+  min-height: 0;
+}
+
+.sidebar,
+.suggest-pane,
+.entry-pane {
+  min-height: 0;
+  overflow: auto;
+  background: var(--panel);
+}
+
+.sidebar,
+.suggest-pane {
+  border-right: 1px solid var(--line);
+  padding: 12px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #f7f9fb;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dict-card,
+.history-item,
+.suggestion-item {
+  width: 100%;
+  text-align: left;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.dict-card {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.dict-title {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.dict-title strong {
+  display: block;
+  font-size: 13px;
+}
+
+.dict-meta,
+.muted,
+.history-item,
+.suggestion-item {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dict-actions button,
+.linkish {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.linkish {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+
+.mdd-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.error-text {
+  color: var(--danger);
+}
+
+.history-item,
+.suggestion-item {
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.suggestion-item.active,
+.history-item:hover,
+.suggestion-item:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.entry-pane {
+  padding: 16px 18px 24px;
+}
+
+.empty-state {
+  max-width: 520px;
+  margin: 12vh auto 0;
+  text-align: center;
+  display: grid;
+  gap: 12px;
+}
+
+.empty-state h1,
+.result-head h1 {
+  font-size: 28px;
+}
+
+.hidden {
+  display: none;
+}
+
+.result-head {
+  margin-bottom: 14px;
+}
+
+.result-head p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.result-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dict-result {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dict-result summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  background: #f8fafc;
+  font-weight: 600;
+}
+
+.dict-result iframe {
+  width: 100%;
+  min-height: 280px;
+  border: 0;
+  background: #fff;
+}
+
+.status-line {
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 12px;
+}

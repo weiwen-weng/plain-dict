@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plain Dict</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="toolbar">
+        <div class="nav-buttons">
+          <button id="back-btn" type="button" title="Back" disabled>Back</button>
+          <button id="forward-btn" type="button" title="Forward" disabled>Forward</button>
+        </div>
+        <form id="search-form" class="search-form">
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search a word"
+          />
+          <button type="submit">Lookup</button>
+        </form>
+        <button id="import-btn" type="button">Import MDX</button>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <section>
+            <div class="section-head">
+              <h2>Dictionaries</h2>
+            </div>
+            <div id="dictionary-list" class="stack"></div>
+          </section>
+          <section>
+            <div class="section-head">
+              <h2>History</h2>
+              <button id="clear-history-btn" type="button" class="linkish">Clear</button>
+            </div>
+            <div id="history-list" class="stack"></div>
+          </section>
+        </aside>
+
+        <section class="suggest-pane">
+          <div class="section-head">
+            <h2>Suggestions</h2>
+          </div>
+          <div id="suggestion-list" class="stack"></div>
+        </section>
+
+        <main class="entry-pane">
+          <div id="empty-state" class="empty-state">
+            <h1>Plain Dict</h1>
+            <p>Import a local MDX dictionary, then attach MDD resource files if the entries need CSS, images, or audio.</p>
+            <button id="empty-import-btn" type="button">Import MDX</button>
+          </div>
+          <div id="ready-state" class="empty-state hidden">
+            <h1>Ready to look up</h1>
+            <p>Type a headword in the search box. Suggestions appear as you type.</p>
+          </div>
+          <div id="result-state" class="result-state hidden">
+            <div class="result-head">
+              <h1 id="result-word"></h1>
+              <p id="result-meta"></p>
+            </div>
+            <div id="result-list" class="result-list"></div>
+          </div>
+        </main>
+      </div>
+
+      <footer id="status-line" class="status-line">Ready</footer>
+    </div>
+  </body>
+</html>
