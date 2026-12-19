@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="220" fill="#0B3A5B"/>
+  <path d="M168 292c118-62 226-62 344 0 118-62 226-62 344 0v456c-118-54-226-54-344 0-118-54-226-54-344 0V292z" fill="#0F6CBD"/>
+  <path d="M214 324c96-46 186-46 282 0v392c-96-40-186-40-282 0V324z" fill="#F4EBD8"/>
+  <path d="M528 324c96-46 186-46 282 0v392c-96-40-186-40-282 0V324z" fill="#FFF8EC"/>
+  <path d="M500 324h24v392h-24z" fill="#D7C7A8"/>
+  <text x="512" y="610" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="300" font-weight="700" fill="#0B3A5B">D</text>
+</svg>

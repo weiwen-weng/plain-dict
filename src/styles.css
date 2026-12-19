@@ -241,6 +241,12 @@ h2 {
   gap: 12px;
 }
 
+.app-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+}
+
 .empty-state h1,
 .result-head h1 {
   font-size: 28px;
